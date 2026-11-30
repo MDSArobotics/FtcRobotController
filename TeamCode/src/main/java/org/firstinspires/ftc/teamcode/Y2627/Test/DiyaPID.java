@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.Y2627.Test;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class DiyaPID {
 
     public final static double errorTolerance = Math.toRadians(5);
@@ -9,11 +11,13 @@ public class DiyaPID {
     public double KP;
     public double KI;
     public double KD;
+    private Telemetry telemetry;
 
-    public DiyaPID(double KP, double KI, double KD){
+    public DiyaPID(double KP, double KI, double KD, Telemetry telemetry){
         this.KP = KP;
         this.KI = KI;
         this.KD = KD;
+        this.telemetry = telemetry;
     }
 
     public void move(DcMotor left, DcMotor right, double goal, double radius){
@@ -31,8 +35,14 @@ public class DiyaPID {
             double pOutput = error * KP;
             left.setPower(pOutput);
             right.setPower(pOutput);
+            telemetry.addData("error ",error);
+            telemetry.addData("pOutput ",pOutput);
+            telemetry.update();
 
-        } while(Math.abs(error) < errorTolerance);
+        } while(Math.abs(error) > errorTolerance);
+
+        telemetry.addData("done loop",0);
+        telemetry.update();
 
         left.setPower(0);
         right.setPower(0);
