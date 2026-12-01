@@ -13,13 +13,35 @@ public class TeLiOp26 extends LinearOpMode {
     private DcMotor leftMotor = null;
     private DcMotor rightMotor = null;
     private DcMotor launchMotor = null;
+    private DcMotor mysteryMotor = null;
     private CRServo rightServo = null;
     private CRServo leftServo = null;
+    private CRServo mysteryServo = null;
 
     public void runOpMode(){
 
         leftMotor = hardwareMap.get(DcMotor.class, "left_drive");
         rightMotor = hardwareMap.get(DcMotor.class, "right_drive");
+        launchMotor = hardwareMap.get(DcMotor.class, "hi");
+        mysteryMotor = hardwareMap.get(DcMotor.class, "nextmotor");
+        leftServo = hardwareMap.get(CRServo.class, "leftservo");
+        rightServo = hardwareMap.get(CRServo.class, "rightservo");
+        mysteryServo = hardwareMap.get(CRServo.class, "lastservo");
+
+        leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+
+        launchMotor.setDirection(DcMotor.Direction.FORWARD);
+        launchMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        launchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        launchMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        launchMotor.setPower(0.0);
+
+        mysteryMotor.setDirection(DcMotor.Direction.FORWARD);
+        mysteryMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        mysteryMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        mysteryMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        mysteryMotor.setPower(0.0);
 
         waitForStart();
 
@@ -33,6 +55,8 @@ public class TeLiOp26 extends LinearOpMode {
 
             double leftPower;
             double rightPower;
+            double launchPower;
+            double mysteryPower;
 
             double drive = -gamepad1.left_stick_y;
             double turn  =  gamepad1.right_stick_x;
@@ -45,6 +69,31 @@ public class TeLiOp26 extends LinearOpMode {
 
             leftMotor.setPower(leftPower);
             rightMotor.setPower(rightPower);
+
+            double launch = gamepad2.left_stick_y;
+            double doWhatever = gamepad2.right_stick_y;
+
+            launchPower = Range.clip(launch, -0.6, 0.6);
+            mysteryPower = Range.clip(doWhatever, -0.6, 0.6);
+
+            launchMotor.setPower(launchPower);
+            mysteryMotor.setPower(mysteryPower);
+
+            if (gamepad2.y){
+                leftServo.setPower(1.0);
+                rightServo.setPower(-1.0);
+            }
+            else{
+                leftServo.setPower(0.0);
+                rightServo.setPower(0.0);
+            }
+
+            if (gamepad2.x){
+                mysteryServo.setPower(1.0);
+            }
+            else {
+                mysteryServo.setPower(0.0);
+            }
 
         }
 
