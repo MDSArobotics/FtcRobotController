@@ -9,13 +9,11 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "Step_3_AddServo", group = "Tutorial")
 @Disabled
 public class Step_3_AddServo extends LinearOpMode {
-    private DcMotor motorTest;
-    private Servo servoTest;
 
     @Override
     public void runOpMode() {
-        motorTest = hardwareMap.get(DcMotor.class, "motorTest");
-        servoTest = hardwareMap.get(Servo.class, "servoTest");
+        DcMotor motorTest = hardwareMap.get(DcMotor.class, "motorTest");
+        Servo servoTest = hardwareMap.get(Servo.class, "servoTest");
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();

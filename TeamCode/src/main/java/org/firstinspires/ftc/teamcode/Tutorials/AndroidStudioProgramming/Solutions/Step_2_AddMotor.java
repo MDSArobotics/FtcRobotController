@@ -8,11 +8,10 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 @TeleOp(name = "Step_2_AddMotor", group = "Tutorial")
 @Disabled
 public class Step_2_AddMotor extends LinearOpMode {
-    private DcMotor motorTest;
 
     @Override
     public void runOpMode() {
-        motorTest = hardwareMap.get(DcMotor.class, "motorTest");
+        DcMotor motorTest = hardwareMap.get(DcMotor.class, "motorTest");
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();

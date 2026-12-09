@@ -23,6 +23,7 @@ public class PracticeTeleOp_Diya extends LinearOpMode {
         telemetry.addData("*  Left Joystick Up/Down: ", "Drive Forward/Backward");
         telemetry.addData("*  Right Joystick Left/Right ", "Turn Left/Right");
         telemetry.addData("Status","Initialized" );
+        telemetry.addData("Fred","Wilma");
         telemetry.update();
         waitForStart();
         while (opModeIsActive()){
@@ -46,6 +47,10 @@ public class PracticeTeleOp_Diya extends LinearOpMode {
             telemetry.addData("*  Left Joystick Up/Down: ", "Drive Forward/Backward");
             telemetry.addData("*  Right Joystick Left/Right ", counter++);
             telemetry.addData("Status","Running");
+
+            if (counter % 2 == 0){
+                telemetry.addData("Diya","Is Progamming");
+            }
 
             telemetry.update();
 

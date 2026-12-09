@@ -27,7 +27,7 @@ Notes:
     - Introduces the use of messages via the Telemetry object using the built-in *telemetry*
     variable inherited from the *extends LinearOpMode* syntax
  */
-package org.firstinspires.ftc.teamcode.Tutorials.Telemetry.Solutions;
+package org.firstinspires.ftc.teamcode.Test;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -38,26 +38,30 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import java.util.concurrent.ThreadLocalRandom;
 
 @TeleOp(name = "Tutorial 2: Formatted Telemetry", group="Tutorials")
-@Disabled
-public class Tutorial_2_Formatted_Telemetry extends LinearOpMode {
+//@Disabled
+public class Tutorial_2DN_Formatted_Telemetry extends LinearOpMode {
     // Create variables for use by the Telemetry object
     // Initialize those variables.
-    Telemetry.Item motorStatus = telemetry.addData("motor status", 0);
-    Telemetry.Item programStatus = telemetry.addData("Status", "Initialized");
+
 
     @Override
     public void runOpMode() {
         // Do NOT erase the display between telemetry refreshes
         telemetry.setAutoClear(false);
+        telemetry.addData("*  Left Joystick Up/Down: ", "Drive Forward/Backward");
         telemetry.update();
 
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
 
+        Telemetry.Item motorStatus = telemetry.addData("motor status", 0);
+        Telemetry.Item programStatus = telemetry.addData("Status", "Initialized");
+
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             programStatus.setValue("Running at " + System.currentTimeMillis());
-            motorStatus.setValue(getBoundedRandomInt(-5,5));
+            motorStatus.setValue((getBoundedRandomInt(-5,5)));
+          //  telemetry.addData("testing",(getBoundedRandomInt(-5,5)));
             telemetry.update();
             sleep(1000);
 
