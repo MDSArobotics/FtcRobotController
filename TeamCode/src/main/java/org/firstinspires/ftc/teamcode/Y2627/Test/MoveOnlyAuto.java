@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@Autonomous(name="", group="")
+@Autonomous(name="2026 Autonomous", group="Autonomous 2627")
 public class MoveOnlyAuto extends LinearOpMode{
 
         private DcMotor leftMotor;

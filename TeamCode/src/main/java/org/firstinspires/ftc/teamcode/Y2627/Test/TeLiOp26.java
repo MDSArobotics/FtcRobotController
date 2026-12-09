@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-@TeleOp(name="Te Li Op 26", group="TeleOp 2627")
+@TeleOp(name="2026 TeleOp", group="TeleOp 2627")
 public class TeLiOp26 extends LinearOpMode {
 
     private DcMotor leftMotor = null;
@@ -17,6 +17,7 @@ public class TeLiOp26 extends LinearOpMode {
     private CRServo rightServo = null;
     private CRServo leftServo = null;
     private CRServo mysteryServo = null;
+    private double speed = 0.8;
 
     public void runOpMode(){
 
@@ -64,8 +65,16 @@ public class TeLiOp26 extends LinearOpMode {
             leftMotor.setDirection(DcMotor.Direction.REVERSE);
             rightMotor.setDirection(DcMotor.Direction.FORWARD);
 
-            leftPower    = Range.clip(drive + turn, -0.8, 0.8) ;
-            rightPower   = Range.clip(drive - turn, -0.8, 0.8) ;
+            if(gamepad1.aWasReleased()){
+                speed+=0.1;
+            }
+
+            if(gamepad1.bWasReleased()){
+                speed-=0.1;
+            }
+
+            leftPower    = Range.clip(drive + turn, -speed, speed) ;
+            rightPower   = Range.clip(drive - turn, -speed, speed) ;
 
             leftMotor.setPower(leftPower);
             rightMotor.setPower(rightPower);
