@@ -60,7 +60,7 @@ public class Tutorial_2DN_Formatted_Telemetry extends LinearOpMode {
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             programStatus.setValue("Running at " + System.currentTimeMillis());
-            motorStatus.setValue((getBoundedRandomInt(-5,5)));
+            motorStatus.setValue((getBoundedRandomInt(-9,5)));
           //  telemetry.addData("testing",(getBoundedRandomInt(-5,5)));
             telemetry.update();
             sleep(1000);
