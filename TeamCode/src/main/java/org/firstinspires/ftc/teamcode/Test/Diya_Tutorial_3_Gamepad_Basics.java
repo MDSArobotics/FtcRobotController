@@ -22,7 +22,7 @@ Step by Step:
   being active or not.
 */
 
-package org.firstinspires.ftc.teamcode.Tutorials.Telemetry.Solutions;
+package org.firstinspires.ftc.teamcode.Test;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -40,10 +40,9 @@ import java.util.concurrent.ThreadLocalRandom;
   - Introduces the use of formatted Telemetry output using the Telemetry object via the
   inherited *telemetry* variable
 */
-public class Tutorial_3_Gamepad_Basics extends LinearOpMode {
+public class Diya_Tutorial_3_Gamepad_Basics extends LinearOpMode {
     // Create variables and initialize variables for use by the Telemetry object
-    Telemetry.Item motorStatus = telemetry.addData("motor status", 0);
-    Telemetry.Item programStatus = telemetry.addData("Status", "Initialized");
+
 
 
 
@@ -56,10 +55,11 @@ public class Tutorial_3_Gamepad_Basics extends LinearOpMode {
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
 
+        Telemetry.Item buttonAStatus = telemetry.addData("button A", "not pressed");
+        Telemetry.Item leftStickStatus = telemetry.addData("left stick", "Initialized");
+
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
-            programStatus.setValue("Running at " + System.currentTimeMillis());
-            motorStatus.setValue(getBoundedRandomInt(-5,5));
             telemetry.update();
             sleep(1000);
 
@@ -82,12 +82,14 @@ public class Tutorial_3_Gamepad_Basics extends LinearOpMode {
 
 
             if (gamepad1.a == true){
-
+             buttonAStatus.setValue("pressed");
             }
             else {
+                 buttonAStatus.setValue("not pressed");
 
             }
             if (gamepad1.b) {  // same as (gamepad1.b == true)
+
 
             }
             else {
@@ -196,10 +198,10 @@ public class Tutorial_3_Gamepad_Basics extends LinearOpMode {
 
             }
             if (gamepad1.left_stick_button) {
-
+            leftStickStatus.setValue("active");
             }
             else {
-
+            leftStickStatus.setValue("resting");
             }
             if (gamepad1.right_stick_button) {
 
