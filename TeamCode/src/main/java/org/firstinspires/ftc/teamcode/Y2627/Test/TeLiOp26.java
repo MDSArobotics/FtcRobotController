@@ -14,9 +14,7 @@ public class TeLiOp26 extends LinearOpMode {
     private DcMotor rightMotor = null;
     private DcMotor launchMotor = null;
     private DcMotor mysteryMotor = null;
-    private CRServo rightServo = null;
-    private CRServo leftServo = null;
-    private CRServo mysteryServo = null;
+    private CRServo launchServo = null;
     private double speed = 0.8;
 
     public void runOpMode(){
@@ -25,9 +23,7 @@ public class TeLiOp26 extends LinearOpMode {
         rightMotor = hardwareMap.get(DcMotor.class, "right_drive");
         launchMotor = hardwareMap.get(DcMotor.class, "hi");
         mysteryMotor = hardwareMap.get(DcMotor.class, "nextmotor");
-        leftServo = hardwareMap.get(CRServo.class, "leftservo");
-        rightServo = hardwareMap.get(CRServo.class, "rightservo");
-        mysteryServo = hardwareMap.get(CRServo.class, "lastservo");
+        launchServo = hardwareMap.get(CRServo.class, "leftservo");
 
         leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -89,19 +85,10 @@ public class TeLiOp26 extends LinearOpMode {
             mysteryMotor.setPower(mysteryPower);
 
             if (gamepad2.y){
-                leftServo.setPower(1.0);
-                rightServo.setPower(-1.0);
+                launchServo.setPower(1.0);
             }
             else{
-                leftServo.setPower(0.0);
-                rightServo.setPower(0.0);
-            }
-
-            if (gamepad2.x){
-                mysteryServo.setPower(1.0);
-            }
-            else {
-                mysteryServo.setPower(0.0);
+                launchServo.setPower(0.0);
             }
 
         }
