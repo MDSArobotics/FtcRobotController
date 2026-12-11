@@ -21,9 +21,9 @@ public class TeLiOp26 extends LinearOpMode {
 
         leftMotor = hardwareMap.get(DcMotor.class, "left_drive");
         rightMotor = hardwareMap.get(DcMotor.class, "right_drive");
-        launchMotor = hardwareMap.get(DcMotor.class, "hi");
-        mysteryMotor = hardwareMap.get(DcMotor.class, "nextmotor");
-        launchServo = hardwareMap.get(CRServo.class, "leftservo");
+        launchMotor = hardwareMap.get(DcMotor.class, "launcher");
+        mysteryMotor = hardwareMap.get(DcMotor.class, "intake");
+        launchServo = hardwareMap.get(CRServo.class, "windmill");
 
         leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
