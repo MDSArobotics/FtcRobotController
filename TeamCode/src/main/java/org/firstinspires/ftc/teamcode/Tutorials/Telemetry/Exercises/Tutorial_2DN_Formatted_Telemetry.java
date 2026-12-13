@@ -27,9 +27,8 @@ Notes:
     - Introduces the use of messages via the Telemetry object using the built-in *telemetry*
     variable inherited from the *extends LinearOpMode* syntax
  */
-package org.firstinspires.ftc.teamcode.Test;
+package org.firstinspires.ftc.teamcode.Tutorials.Telemetry.Exercises;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 

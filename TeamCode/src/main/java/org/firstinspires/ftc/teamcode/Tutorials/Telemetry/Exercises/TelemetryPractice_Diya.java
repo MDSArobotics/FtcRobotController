@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Tutorials.Telemetry;
+package org.firstinspires.ftc.teamcode.Tutorials.Telemetry.Exercises;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
