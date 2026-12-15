@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Y2627.Test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -7,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
 @TeleOp(name="2026 TeleOp", group="TeleOp 2627")
+@Disabled
 public class TeLiOp26 extends LinearOpMode {
 
     private DcMotor leftMotor = null;

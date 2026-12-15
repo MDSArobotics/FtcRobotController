@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.Y2627.Test;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 @Autonomous(name="2026 Autonomous", group="Autonomous 2627")
+@Disabled
 public class MoveOnlyAuto extends LinearOpMode{
 
         private DcMotor leftMotor;
